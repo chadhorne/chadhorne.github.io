@@ -5,6 +5,6 @@ import tailwind from "@astrojs/tailwind";
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://chadhorne.github.io',
+  site: 'https://www.chadhorne.com',
   integrations: [mdx(), sitemap(), tailwind()]
 });
