@@ -1,7 +1,7 @@
 ---
-title: "Rebuilding My Website"
+title: "New Website"
 description: "From Jekyll to Astro"
-pubDate: "Nov 27 2026"
+pubDate: "Nov 29 2026"
 heroImage: "/post_img.webp"
 badge: "New"
 tags: ["astro"]
@@ -11,4 +11,4 @@ I decided it was time I updated my website and made it a little more interesting
 
 After doing some research and testing out a few different frameworks, I decided to go with [Astro](https://astro.build/). It seems to be the new standard for simple static websites and it also provides a lot of flexibility. For the design, I went with Manuel Ernesto's [Astrofy](https://github.com/manuelernestog/astrofy) template. I'm a big fan of the minimalist layout it gives you.
 
-Anyway I'll keep this short and stop there. If you're interested in getting started with Astro, check out the [Tutorial](https://docs.astro.build/en/tutorial/0-introduction/).
+If you're interested in getting started with Astro, check out the [Tutorial](https://docs.astro.build/en/tutorial/0-introduction/).
