@@ -2,6 +2,7 @@
 // Import the global.css file here so that it is included on
 // all pages through the use of the <BaseHead /> component.
 import '../styles/global.css';
+import { SITE_NAME, SOCIAL_IMAGE } from '../config';
 
 export interface Props {
 	title: string;
@@ -10,7 +11,9 @@ export interface Props {
 	ogType?: string;
 }
 
-const { title, description, image = '/social_img.webp', ogType = 'website' } = Astro.props;
+const { title, description, image = SOCIAL_IMAGE.src, ogType = 'website' } = Astro.props;
+const imageURL = new URL(image, Astro.site);
+const isDefaultImage = image === SOCIAL_IMAGE.src;
 ---
 
 <!-- Global Metadata -->
@@ -25,15 +28,24 @@ const { title, description, image = '/social_img.webp', ogType = 'website' } = A
 <meta name="description" content={description} />
 
 <!-- Open Graph / Facebook -->
+<meta property="og:site_name" content={SITE_NAME} />
 <meta property="og:type" content={ogType} />
 <meta property="og:url" content={Astro.url} />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
-<meta property="og:image" content={new URL(image, Astro.url)} />
+<meta property="og:image" content={imageURL} />
+{isDefaultImage && (
+	<>
+		<meta property="og:image:width" content={SOCIAL_IMAGE.width} />
+		<meta property="og:image:height" content={SOCIAL_IMAGE.height} />
+		<meta property="og:image:alt" content={SOCIAL_IMAGE.alt} />
+		<meta name="twitter:image:alt" content={SOCIAL_IMAGE.alt} />
+	</>
+)}
 
 <!-- Twitter -->
-<meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:url" content={Astro.url} />
-<meta property="twitter:title" content={title} />
-<meta property="twitter:description" content={description} />
-<meta property="twitter:image" content={new URL(image, Astro.url)} />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:url" content={Astro.url} />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={imageURL} />
